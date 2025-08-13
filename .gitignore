@@ -19,6 +19,7 @@ mono_crash.*
 
 # Build results
 Src/*.dll
+Src/**/*.dll
 Src/[Dd]ebug/
 Src/[Dd]ebugs/
 #Public/
