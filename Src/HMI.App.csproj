@@ -1,0 +1,81 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>   
+    <UseWPF>true</UseWPF>
+    <ApplicationIcon>logo.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Resources\images\close.png" />
+    <None Remove="Resources\images\logo.png" />
+    <None Remove="Resources\images\maximize.png" />
+    <None Remove="Resources\images\minimize.png" />
+    <None Remove="Resources\images\plc.png" />
+    <None Remove="Resources\langicons\Chinese.png" />
+    <None Remove="Resources\langicons\English.png" />
+    <None Remove="Resources\langicons\French.png" />
+    <None Remove="Resources\langicons\Mexican.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <COMReference Include="IWshRuntimeLibrary">
+      <WrapperTool>tlbimp</WrapperTool>
+      <VersionMinor>0</VersionMinor>
+      <VersionMajor>1</VersionMajor>
+      <Guid>f935dc20-1cf0-11d0-adb9-00c04fd58a0b</Guid>
+      <Lcid>0</Lcid>
+      <Isolated>false</Isolated>
+      <EmbedInteropTypes>true</EmbedInteropTypes>
+    </COMReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="logo.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\.editorconfig" Link=".editorconfig" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\LM.IconSymbol\LM.IconSymbol.csproj" />
+    <ProjectReference Include="..\LocalizationManager\Localization.csproj" />
+    <ProjectReference Include="..\Models\Models.csproj" />
+    <ProjectReference Include="..\ViewModels\ViewModels.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Resources\images\close.png" />
+    <Resource Include="Resources\images\logo.png" />
+    <Resource Include="Resources\images\maximize.png" />
+    <Resource Include="Resources\images\minimize.png" />
+    <Resource Include="Resources\images\plc.png" />
+    <Resource Include="Resources\langicons\Chinese.png" />
+    <Resource Include="Resources\langicons\French.png" />
+    <Resource Include="Resources\langicons\Mexican.png" />
+    <Resource Include="Resources\langicons\English.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="FontAwesome.Sharp" Version="6.6.0" />
+    <PackageReference Include="Microsoft.Xaml.Behaviors.Wpf" Version="1.1.135" />
+	  <PackageReference Include="ScottPlot" Version="5.0.55" />
+	  <PackageReference Include="ScottPlot.WPF" Version="5.0.55" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Configuration\ConfigApp.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+	<ItemGroup>
+		<Reference Include="../Dependencies/CalcBinding.dll" />
+		<Reference Include="../Dependencies/DynamicExpresso.Core.dll" />
+	</ItemGroup>
+	<ItemGroup>
+	  <Compile Update="Views\SeqReferenceUserControl.xaml.cs">
+	    <SubType>Code</SubType>
+	  </Compile>
+	</ItemGroup>
+</Project>
